@@ -1,7 +1,7 @@
 // Runs on Vercel's server, so your secret key never reaches the browser.
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-  const { title, folderUrl, mediaFolderUrl, ambient } = req.body || {};
+  const { title, folderUrl, mediaFolderUrl } = req.body || {};
   if (!title || !folderUrl) return res.status(400).json({ error: 'Title and Drive folder link are required' });
   const slug = String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'video';
   const jobId = `${slug}-${Date.now()}`;
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
         'Video Title': title,
         'Drive Folder Link': folderUrl,
         'Media Folder Link': mediaFolderUrl || '',
-        'Ambient Sound': ambient ? 'on' : 'off',
+        'Ambient Sound': 'off',   // ambient sound is no longer offered
       }),
     });
     if (!r.ok) return res.status(502).json({ error: `n8n answered ${r.status}` });
