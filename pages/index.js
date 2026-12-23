@@ -4,10 +4,11 @@ import Head from 'next/head';
 // One codebase, several channels: the look and name follow the web address the site is opened from.
 const BRANDS = {
   andy:  { name: "Andy's Garden Studio", tag: 'Turn a Drive folder into a finished video.', accent: '#E8A33D', accent2: '#F6C76B', ink: '#2B1A05', bg1: '#1E1A12', bg2: '#3A2A12' },
+  damola: { name: "Damola's Garden Studio", tag: 'Turn a Drive folder into a finished video.', accent: '#FF7A59', accent2: '#FFA98F', ink: '#2E0E05', bg1: '#1C1412', bg2: '#3A1E17' },
   prime: { name: 'Prime Garden Studio',  tag: 'Turn a Drive folder into a finished video.', accent: '#1BA9BD', accent2: '#5FD6E4', ink: '#03252A', bg1: '#0C1A1E', bg2: '#0F3138' },
   default: { name: 'Garden Video Studio', tag: 'Turn a Drive folder into a finished video.', accent: '#4CAF6A', accent2: '#8FD9A4', ink: '#06210F', bg1: '#0F1A13', bg2: '#16331F' },
 };
-const pickBrand = (host) => (/prime/i.test(host) ? BRANDS.prime : /andy/i.test(host) ? BRANDS.andy : BRANDS.default);
+const pickBrand = (host) => (/prime/i.test(host) ? BRANDS.prime : /andy/i.test(host) ? BRANDS.andy : /damola/i.test(host) ? BRANDS.damola : BRANDS.default);
 
 const STAGES = [
   { at: 0,  label: 'Job received' },
